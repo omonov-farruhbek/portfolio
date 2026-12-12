@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 import { experience, profile } from "@/content";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -32,6 +33,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     <html lang={locale} className={`${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Lets CSS hide scroll-reveal content only when JavaScript can reveal it again. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="flex min-h-dvh flex-col bg-bg font-sans text-fg antialiased">
         <a
           href="#main"
@@ -48,6 +53,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <Footer />
           </NextIntlClientProvider>
         </ThemeProvider>
+        <RevealObserver />
       </body>
     </html>
   );
