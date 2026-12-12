@@ -3,6 +3,8 @@ import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
+import { PointerSpotlight } from "@/components/ui/PointerSpotlight";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 
 export default function HomePage() {
   return (
@@ -14,6 +16,12 @@ export default function HomePage() {
         <Skills />
         <Contact />
       </div>
+      {/*
+        Rendered in the page segment, not the layout: their effects then run only after the
+        sections they touch have hydrated, so they never edit server HTML React has yet to claim.
+      */}
+      <RevealObserver />
+      <PointerSpotlight />
     </>
   );
 }

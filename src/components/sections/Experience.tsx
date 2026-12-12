@@ -3,6 +3,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { experience } from "@/content";
 import { formatPeriod, localize } from "@/lib/content";
+import { sectionNumber } from "@/lib/nav";
+import { TimelineLine } from "./TimelineLine";
 
 export async function Experience() {
   if (experience.length === 0) return null;
@@ -11,34 +13,64 @@ export async function Experience() {
   const locale = await getLocale();
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-20 py-20 sm:py-28">
+    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-20 py-16 sm:py-20">
       <Reveal>
-        <SectionHeading id="experience-title" title={t("title")} />
+        <SectionHeading
+          id="experience-title"
+          title={t("title")}
+          subtitle={t("subtitle")}
+          number={sectionNumber("experience", { hasExperience: true })}
+        />
       </Reveal>
 
-      <ol className="relative ml-2 border-l border-border">
-        {experience.map((item, index) => (
-          <li key={`${item.company}-${item.start}`} className="relative pb-12 pl-8 last:pb-0">
-            <span
-              aria-hidden
-              className="absolute top-1.5 -left-[7px] size-3.5 rounded-full border-2 border-bg bg-[linear-gradient(135deg,var(--text-grad-from),var(--text-grad-to))]"
-            />
-            <Reveal delay={index * 100}>
-              <p className="font-mono text-xs text-muted">
-                {formatPeriod(item.start, item.end, locale, t("present"))}
-              </p>
-              <h3 className="mt-2 text-lg font-semibold tracking-tight">
-                {localize(item.role, locale)} <span className="text-muted">· {item.company}</span>
-              </h3>
-              <ul className="mt-3 max-w-2xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-border">
-                {localize(item.achievements, locale).map((achievement) => (
-                  <li key={achievement}>{achievement}</li>
-                ))}
-              </ul>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
+      <div className="relative">
+        <TimelineLine />
+        <ol className="space-y-6">
+          {experience.map((item, index) => {
+            const current = item.end === null;
+            return (
+              <li key={`${item.company}-${item.start}`} className="relative pl-9 sm:pl-12">
+                <span aria-hidden className="absolute top-7 left-0 flex size-[15px]">
+                  {current && (
+                    <span className="absolute inline-flex size-full rounded-full bg-[var(--text-grad-from)] opacity-50 motion-safe:animate-ping" />
+                  )}
+                  <span className="relative inline-flex size-[15px] rounded-full border-[3px] border-bg bg-[linear-gradient(135deg,var(--text-grad-from),var(--text-grad-to))]" />
+                </span>
+                <Reveal delay={index * 80}>
+                  <div
+                    data-spotlight
+                    className="spotlight rounded-2xl border border-border bg-surface/60 p-5 transition-colors duration-300 hover:border-[color-mix(in_srgb,var(--text-grad-from)_35%,var(--border))] sm:p-6"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+                      <h3 className="text-lg font-semibold tracking-tight">
+                        {localize(item.role, locale)} <span className="text-muted">· {item.company}</span>
+                      </h3>
+                      <p
+                        className={`rounded-full border px-2.5 py-0.5 font-mono text-xs ${
+                          current ? "border-success/30 bg-success/10 text-success" : "border-border text-muted"
+                        }`}
+                      >
+                        {formatPeriod(item.start, item.end, locale, t("present"))}
+                      </p>
+                    </div>
+                    <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+                      {localize(item.achievements, locale).map((achievement) => (
+                        <li key={achievement} className="flex gap-3">
+                          <span
+                            aria-hidden
+                            className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-[var(--text-grad-from)] opacity-70"
+                          />
+                          <span>{achievement}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </section>
   );
 }

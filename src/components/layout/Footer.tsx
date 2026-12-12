@@ -25,7 +25,7 @@ export async function Footer() {
                 aria-label={contact.label}
                 title={contact.label}
                 {...(contact.kind === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                className="inline-flex size-9 items-center justify-center rounded-lg transition-colors hover:bg-surface hover:text-fg focus-visible:outline-2 focus-visible:outline-[var(--text-grad-from)]"
+                className="inline-flex size-10 items-center justify-center rounded-lg transition-[color,background-color,transform] duration-300 hover:bg-surface hover:text-fg focus-visible:outline-2 focus-visible:outline-[var(--text-grad-from)] motion-safe:hover:-translate-y-0.5"
               >
                 <ContactIcon kind={contact.kind} className="size-4" />
               </a>

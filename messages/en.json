@@ -23,7 +23,8 @@
     "greeting": "Hi, I’m {name} —",
     "role": "Frontend developer",
     "cv": "Download CV",
-    "contact": "Get in touch"
+    "contact": "Get in touch",
+    "scroll": "Scroll to projects"
   },
   "projects": {
     "title": "Projects",
@@ -34,10 +35,12 @@
   },
   "experience": {
     "title": "Experience",
-    "present": "Present"
+    "present": "Present",
+    "subtitle": "Career path"
   },
   "skills": {
-    "title": "Skills"
+    "title": "Skills",
+    "subtitle": "Tech stack"
   },
   "contact": {
     "title": "Let’s work together",

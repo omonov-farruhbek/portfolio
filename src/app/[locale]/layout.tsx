@@ -6,7 +6,6 @@ import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
-import { RevealObserver } from "@/components/ui/RevealObserver";
 import { siteConfig } from "@/config/site";
 import { experience, profile } from "@/content";
 import { routing } from "@/i18n/routing";
@@ -81,7 +80,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <Footer />
           </NextIntlClientProvider>
         </ThemeProvider>
-        <RevealObserver />
       </body>
     </html>
   );

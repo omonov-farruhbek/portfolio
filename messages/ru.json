@@ -23,7 +23,8 @@
     "greeting": "Привет, я {name} —",
     "role": "Frontend-разработчик",
     "cv": "Скачать CV",
-    "contact": "Связаться"
+    "contact": "Связаться",
+    "scroll": "К проектам"
   },
   "projects": {
     "title": "Проекты",
@@ -34,10 +35,12 @@
   },
   "experience": {
     "title": "Опыт работы",
-    "present": "По настоящее время"
+    "present": "По настоящее время",
+    "subtitle": "Карьера"
   },
   "skills": {
-    "title": "Навыки"
+    "title": "Навыки",
+    "subtitle": "Технологии"
   },
   "contact": {
     "title": "Давайте работать вместе",

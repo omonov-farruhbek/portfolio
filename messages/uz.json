@@ -23,7 +23,8 @@
     "greeting": "Salom, men {name} —",
     "role": "Frontend dasturchiman",
     "cv": "CV yuklab olish",
-    "contact": "Bogʻlanish"
+    "contact": "Bogʻlanish",
+    "scroll": "Loyihalarga oʻtish"
   },
   "projects": {
     "title": "Loyihalar",
@@ -34,10 +35,12 @@
   },
   "experience": {
     "title": "Tajriba",
-    "present": "Hozirgacha"
+    "present": "Hozirgacha",
+    "subtitle": "Ish yoʻli"
   },
   "skills": {
-    "title": "Koʻnikmalar"
+    "title": "Koʻnikmalar",
+    "subtitle": "Texnologiyalar"
   },
   "contact": {
     "title": "Keling, birga ishlaymiz",
