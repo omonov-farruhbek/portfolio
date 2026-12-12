@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { profile } from "@/content";
 
 const cvLabel = { uz: "CV yuklab olish", ru: "Скачать CV", en: "Download CV" } as const;
 
@@ -9,10 +10,10 @@ async function revealOpacities(page: Page) {
 for (const locale of ["uz", "ru", "en"] as const) {
   test(`hero shows name, role and a working CV link (${locale})`, async ({ page, request }) => {
     await page.goto(`/${locale}`);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Ism Familiya");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(profile.name);
     const cv = page.getByRole("link", { name: cvLabel[locale] }).first();
-    await expect(cv).toHaveAttribute("href", `/cv/cv-${locale}.pdf`);
-    const res = await request.get(`/cv/cv-${locale}.pdf`);
+    await expect(cv).toHaveAttribute("href", profile.cv[locale]);
+    const res = await request.get(profile.cv[locale]);
     expect(res.status()).toBe(200);
     expect(res.headers()["content-type"]).toContain("application/pdf");
   });
@@ -24,7 +25,7 @@ test("CV downloads under the owner's name", async ({ page }) => {
     page.waitForEvent("download"),
     page.getByRole("link", { name: "Download CV" }).first().click(),
   ]);
-  expect(download.suggestedFilename()).toBe("Ism Familiya CV.pdf");
+  expect(download.suggestedFilename()).toBe(`${profile.name} CV.pdf`);
 });
 
 test("content stays visible when the JavaScript bundle fails to load", async ({ page }) => {

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { profile } from "@/content";
 
 const locales = ["uz", "ru", "en"] as const;
 
@@ -92,5 +93,5 @@ test.describe("small screens", () => {
 
 test("footer shows the owner's name and rights line", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.getByRole("contentinfo")).toContainText("Ism Familiya. All rights reserved.");
+  await expect(page.getByRole("contentinfo")).toContainText(`${profile.name}. All rights reserved.`);
 });

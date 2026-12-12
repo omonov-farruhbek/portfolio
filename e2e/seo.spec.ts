@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { profile } from "@/content";
 
 test("per-locale title, canonical and hreflang (en)", async ({ page }) => {
   await page.goto("/en");
-  await expect(page).toHaveTitle("Ism Familiya — Frontend Developer");
+  await expect(page).toHaveTitle(`${profile.name} — Frontend Developer`);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
     "Frontend developer portfolio: projects, experience and skills.",
@@ -19,7 +20,7 @@ test("per-locale title, canonical and hreflang (en)", async ({ page }) => {
 
 test("russian title", async ({ page }) => {
   await page.goto("/ru");
-  await expect(page).toHaveTitle("Ism Familiya — Frontend-разработчик");
+  await expect(page).toHaveTitle(`${profile.name} — Frontend-разработчик`);
 });
 
 test("Open Graph image is served as PNG", async ({ page, request }) => {

@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { experience, profile, skills } from "@/content";
 
 test("experience timeline (ru)", async ({ page }) => {
   await page.goto("/ru");
   const section = page.locator("section#experience");
   await expect(section.getByRole("heading", { level: 2, name: "Опыт работы" })).toBeVisible();
   const items = section.locator("ol > li");
-  await expect(items).toHaveCount(2);
+  await expect(items).toHaveCount(experience.length);
   await expect(items.first()).toContainText("По настоящее время");
   await expect(items.first()).toContainText("Frontend-разработчик");
 });
@@ -13,7 +14,7 @@ test("experience timeline (ru)", async ({ page }) => {
 test("skills are grouped (en)", async ({ page }) => {
   await page.goto("/en");
   const section = page.locator("section#skills");
-  for (const name of ["Core", "Styling", "Tooling"]) {
+  for (const name of skills.map((group) => group.title.en)) {
     await expect(section.getByRole("heading", { level: 3, name })).toBeVisible();
   }
   await expect(section.getByText("TypeScript", { exact: true })).toBeVisible();
@@ -23,15 +24,15 @@ test("contact section offers email, socials and the CV (ru)", async ({ page }) =
   await page.goto("/ru");
   const section = page.locator("section#contact");
   await expect(section.getByRole("heading", { level: 2, name: "Давайте работать вместе" })).toBeVisible();
-  await expect(section.getByRole("link", { name: "hello@example.com" })).toHaveAttribute(
+  await expect(section.getByRole("link", { name: profile.email })).toHaveAttribute(
     "href",
-    "mailto:hello@example.com",
+    `mailto:${profile.email}`,
   );
   await expect(section.getByRole("button", { name: "Скопировать email" })).toBeVisible();
   for (const name of ["Telegram", "LinkedIn", "GitHub"]) {
     await expect(section.getByRole("link", { name })).toHaveAttribute("target", "_blank");
   }
-  await expect(section.getByRole("link", { name: "Скачать CV" })).toHaveAttribute("href", "/cv/cv-ru.pdf");
+  await expect(section.getByRole("link", { name: "Скачать CV" })).toHaveAttribute("href", profile.cv.ru);
 });
 
 test.describe("desktop navigation", () => {
