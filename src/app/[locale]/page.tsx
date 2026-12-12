@@ -1,39 +1,18 @@
-import { getTranslations } from "next-intl/server";
+import { Contact } from "@/components/sections/Contact";
+import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { experience } from "@/content";
+import { Skills } from "@/components/sections/Skills";
 
-export default async function HomePage() {
-  const t = await getTranslations();
-
+export default function HomePage() {
   return (
     <>
       <Hero />
-
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Projects />
-
-        {experience.length > 0 && (
-          <section id="experience" aria-labelledby="experience-title" className="scroll-mt-20 py-20">
-            <Reveal>
-              <SectionHeading id="experience-title" title={t("experience.title")} />
-            </Reveal>
-          </section>
-        )}
-
-        <section id="skills" aria-labelledby="skills-title" className="scroll-mt-20 py-20">
-          <Reveal>
-            <SectionHeading id="skills-title" title={t("skills.title")} />
-          </Reveal>
-        </section>
-
-        <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 py-20">
-          <Reveal>
-            <SectionHeading id="contact-title" title={t("contact.title")} />
-          </Reveal>
-        </section>
+        <Experience />
+        <Skills />
+        <Contact />
       </div>
     </>
   );

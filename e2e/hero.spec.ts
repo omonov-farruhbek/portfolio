@@ -20,7 +20,7 @@ for (const locale of ["uz", "ru", "en"] as const) {
 
 test("open-to-work badge is shown", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.getByText("Open to new opportunities")).toBeVisible();
+  await expect(page.getByText("Open to new opportunities", { exact: true })).toBeVisible();
 });
 
 test("Get in touch goes to the contact section", async ({ page }) => {
