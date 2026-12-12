@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -6,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { RevealObserver } from "@/components/ui/RevealObserver";
+import { siteConfig } from "@/config/site";
 import { experience, profile } from "@/content";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -24,6 +26,36 @@ const jetbrains = JetBrains_Mono({
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+const ogLocale = { uz: "uz_UZ", ru: "ru_RU", en: "en_US" } as const;
+
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const title = t("title", { name: profile.name });
+  const description = t("description");
+
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title,
+    description,
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { uz: "/uz", ru: "/ru", en: "/en", "x-default": "/" },
+    },
+    openGraph: {
+      type: "website",
+      url: `/${locale}`,
+      siteName: profile.name,
+      title,
+      description,
+      locale: ogLocale[locale],
+      alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
+    },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
