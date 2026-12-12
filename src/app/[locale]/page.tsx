@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Hero } from "@/components/sections/Hero";
+import { Projects } from "@/components/sections/Projects";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { experience } from "@/content";
@@ -12,11 +13,7 @@ export default async function HomePage() {
       <Hero />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <section id="projects" aria-labelledby="projects-title" className="scroll-mt-20 py-20">
-          <Reveal>
-            <SectionHeading id="projects-title" title={t("projects.title")} subtitle={t("projects.subtitle")} />
-          </Reveal>
-        </section>
+        <Projects />
 
         {experience.length > 0 && (
           <section id="experience" aria-labelledby="experience-title" className="scroll-mt-20 py-20">
