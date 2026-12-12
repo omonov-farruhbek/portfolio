@@ -66,6 +66,12 @@ body {
     animation-delay: var(--delay, 0ms);
   }
 
+  /* The LCP heading only rises (no fade), so it counts as painted from the first frame. */
+  .hero-rise {
+    animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
   /* Scroll reveal: only hidden once the inline head script has added `js` to <html>. */
   .js [data-reveal] {
     transition:
@@ -77,6 +83,15 @@ body {
   .js [data-reveal]:not(.is-visible) {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
   }
 }
 

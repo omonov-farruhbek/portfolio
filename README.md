@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend Developer Portfolio
 
-## Getting Started
+A fast, trilingual (Uzbek / Russian / English) single-page portfolio with a dark-minimal look, light mode, and subtle motion.
 
-First, run the development server:
+- **Stack:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, next-intl, Motion, next-themes
+- **Quality:** Vitest + Testing Library unit tests, Playwright end-to-end tests (desktop and mobile), axe accessibility checks in both themes, Lighthouse mobile 100 / 100 / 100 / 100
+- **i18n:** every language has its own URL (`/uz`, `/ru`, `/en`); the first visit follows the browser's language list (falls back to Uzbek) and the choice is remembered
+
+## Getting started
+
+Requires Node.js 26.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build / serve it |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Generates Next route types, then `tsc --noEmit` |
+| `npm test` | Unit tests (Vitest) |
+| `npm run test:e2e` | Builds the app and runs Playwright (run `npx playwright install chromium` once) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing the content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Everything personal lives in typed files under [`src/content/`](src/content). Text that differs per language is written as `{ uz, ru, en }`, and TypeScript will complain if a language is missing.
 
-## Learn More
+| File | Contents |
+| --- | --- |
+| `src/content/profile.ts` | Name, intro, email, CV paths, hero stack, contact links |
+| `src/content/projects.ts` | Projects (mark one or two as `featured`) |
+| `src/content/experience.ts` | Jobs, newest first. An empty array hides the section and its menu link |
+| `src/content/skills.ts` | Skill groups |
+| `messages/{uz,ru,en}.json` | Interface text (buttons, headings). A unit test checks that all three files have the same keys |
 
-To learn more about Next.js, take a look at the following resources:
+- **CV:** replace `public/cv/cv-uz.pdf`, `cv-ru.pdf`, `cv-en.pdf`. With a single CV, point all three entries of `profile.cv` at the same file.
+- **Project images:** put them in `public/projects/` (16:10 works best, e.g. 1600×1000) and update `image` in `projects.ts`.
+- **Uzbek apostrophes:** use `ʻ` (U+02BB) in oʻ / gʻ and `’` for the tutuq belgisi. A unit test rejects ASCII `'` in `messages/uz.json`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`npm test` also checks the content itself: unique slugs, one or two featured projects, image and CV files exist, links are `https://`, dates are `YYYY-MM`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying (Vercel)
 
-## Deploy on Vercel
+1. Push the repository to GitHub and import it at [vercel.com/new](https://vercel.com/new). The defaults work.
+2. Set the environment variable `NEXT_PUBLIC_SITE_URL` to the final address (e.g. `https://yourname.dev`). Canonical links, social preview images and the sitemap use it.
+3. Deploy. Each language gets its own share preview image at `/{locale}/opengraph-image`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+CI (GitHub Actions) runs lint, typecheck, unit and end-to-end tests on every push and pull request.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Kontentni qanday almashtirish kerak (oʻzbekcha)
+
+1. **Shaxsiy ma’lumotlar:** `src/content/profile.ts` faylida ismingiz, qisqa tanishtiruv, email va aloqa linklarini yozing.
+2. **Loyihalar:** `src/content/projects.ts` faylida har bir loyiha uchun nom, tavsif (uch tilda), texnologiyalar va linklarni kiriting. Rasmlarni `public/projects/` papkasiga qoʻying. Eng yaxshi 1–2 loyihaga `featured: true` belgisini qoʻying.
+3. **Tajriba:** `src/content/experience.ts`. Ish tajribasi boʻlmasa, massivni boʻsh qoldiring (`[]`) va boʻlim avtomatik yashiriladi.
+4. **Koʻnikmalar:** `src/content/skills.ts`.
+5. **CV:** `public/cv/` papkasidagi `cv-uz.pdf`, `cv-ru.pdf`, `cv-en.pdf` fayllarini oʻzingizning CV fayllaringiz bilan almashtiring.
+6. Oʻzgarishlardan keyin `npm test` ni ishga tushiring: u xatolarni (yetishmayotgan tarjima, topilmagan rasm va hokazo) koʻrsatadi.

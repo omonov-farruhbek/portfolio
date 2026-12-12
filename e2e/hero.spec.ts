@@ -18,6 +18,15 @@ for (const locale of ["uz", "ru", "en"] as const) {
   });
 }
 
+test("hero heading is fully opaque from the first paint (LCP)", async ({ page }) => {
+  await page.goto("/en", { waitUntil: "commit" });
+  const h1 = page.getByRole("heading", { level: 1 });
+  await h1.waitFor({ state: "attached" });
+  // Sample immediately: an opacity fade-in would read below 1 here.
+  const opacity = await h1.evaluate((el) => getComputedStyle(el).opacity);
+  expect(opacity).toBe("1");
+});
+
 test("open-to-work badge is shown", async ({ page }) => {
   await page.goto("/en");
   await expect(page.getByText("Open to new opportunities", { exact: true })).toBeVisible();

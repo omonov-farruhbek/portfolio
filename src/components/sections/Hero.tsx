@@ -38,7 +38,7 @@ export async function Hero() {
 
         <h1
           {...enter(80)}
-          className="hero-in mt-6 max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-6xl"
+          className="hero-rise mt-6 max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-6xl"
         >
           {t("greeting", { name: profile.name })}
           <br />
