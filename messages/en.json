@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "title": "{name} — Frontend Developer",
+    "description": "Frontend developer portfolio: projects, experience and skills."
+  },
+  "nav": {
+    "projects": "Projects",
+    "experience": "Experience",
+    "skills": "Skills",
+    "contact": "Contact",
+    "menu": "Menu",
+    "skip": "Skip to content"
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "locale": {
+    "label": "Language"
+  },
+  "hero": {
+    "badge": "Open to new opportunities",
+    "greeting": "Hi, I’m {name} —",
+    "role": "Frontend developer",
+    "cv": "Download CV",
+    "contact": "Get in touch"
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Selected work",
+    "featured": "Featured",
+    "live": "Live demo",
+    "code": "Code"
+  },
+  "experience": {
+    "title": "Experience",
+    "present": "Present"
+  },
+  "skills": {
+    "title": "Skills"
+  },
+  "contact": {
+    "title": "Let’s work together",
+    "text": "I’m open to new opportunities. The fastest way to reach me is email or Telegram.",
+    "copy": "Copy email",
+    "copied": "Copied!"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  }
+}

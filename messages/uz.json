@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "title": "{name} — Frontend dasturchi",
+    "description": "Frontend dasturchi portfoliosi: loyihalar, tajriba va koʻnikmalar."
+  },
+  "nav": {
+    "projects": "Loyihalar",
+    "experience": "Tajriba",
+    "skills": "Koʻnikmalar",
+    "contact": "Aloqa",
+    "menu": "Menyu",
+    "skip": "Asosiy qismga oʻtish"
+  },
+  "theme": {
+    "toLight": "Yorugʻ rejimga oʻtish",
+    "toDark": "Qorongʻi rejimga oʻtish"
+  },
+  "locale": {
+    "label": "Til"
+  },
+  "hero": {
+    "badge": "Yangi ishga tayyorman",
+    "greeting": "Salom, men {name} —",
+    "role": "Frontend dasturchiman",
+    "cv": "CV yuklab olish",
+    "contact": "Bogʻlanish"
+  },
+  "projects": {
+    "title": "Loyihalar",
+    "subtitle": "Tanlangan ishlar",
+    "featured": "Asosiy",
+    "live": "Saytni koʻrish",
+    "code": "Kod"
+  },
+  "experience": {
+    "title": "Tajriba",
+    "present": "Hozirgacha"
+  },
+  "skills": {
+    "title": "Koʻnikmalar"
+  },
+  "contact": {
+    "title": "Keling, birga ishlaymiz",
+    "text": "Yangi takliflarga ochiqman. Men bilan bogʻlanishning eng tez yoʻli — email yoki Telegram.",
+    "copy": "Emailni nusxalash",
+    "copied": "Nusxalandi!"
+  },
+  "footer": {
+    "rights": "Barcha huquqlar himoyalangan."
+  },
+  "notFound": {
+    "title": "Sahifa topilmadi",
+    "back": "Bosh sahifaga qaytish"
+  }
+}
