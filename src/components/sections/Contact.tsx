@@ -4,6 +4,7 @@ import { ContactIcon } from "@/components/layout/ContactIcon";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { contacts, profile } from "@/content";
+import { cvFileName } from "@/lib/content";
 import { CopyEmailButton } from "./CopyEmailButton";
 
 export async function Contact() {
@@ -53,7 +54,7 @@ export async function Contact() {
           </ul>
 
           <div className="mt-10">
-            <Button href={profile.cv[locale]} download>
+            <Button href={profile.cv[locale]} download={cvFileName(profile.name)}>
               <Download className="size-4" aria-hidden />
               {t("hero.cv")}
             </Button>

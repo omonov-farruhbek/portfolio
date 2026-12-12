@@ -77,6 +77,17 @@ test.describe("small screens", () => {
       await expect(page.getByRole("button", { name: /Menu|Menyu|Меню/ })).toBeVisible();
     });
   }
+
+  test("a long first name in the logo keeps the header within 320px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto("/ru");
+    // The placeholder name is short; the owner's real first name may not be.
+    await page.locator('header a[href="/ru"] span').first().evaluate((el) => (el.textContent = "<jamshidbek />"));
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    const menu = await page.getByRole("button", { name: "Меню" }).boundingBox();
+    expect(menu!.x + menu!.width).toBeLessThanOrEqual(320);
+  });
 });
 
 test("footer shows the owner's name and rights line", async ({ page }) => {

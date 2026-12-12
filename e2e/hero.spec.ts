@@ -18,6 +18,33 @@ for (const locale of ["uz", "ru", "en"] as const) {
   });
 }
 
+test("CV downloads under the owner's name", async ({ page }) => {
+  await page.goto("/en");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: "Download CV" }).first().click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("Ism Familiya CV.pdf");
+});
+
+test("content stays visible when the JavaScript bundle fails to load", async ({ page }) => {
+  await page.route("**/_next/static/**/*.js", (route) => route.abort());
+  await page.goto("/en");
+  await page.waitForTimeout(800);
+  const opacities = await revealOpacities(page);
+  expect(opacities.length).toBeGreaterThan(0);
+  expect(opacities.every((o) => o === "1")).toBe(true);
+});
+
+test("printing shows every section, even ones never scrolled to", async ({ page }) => {
+  await page.emulateMedia({ media: "print" });
+  await page.goto("/en");
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(800);
+  const opacities = await revealOpacities(page);
+  expect(opacities.every((o) => o === "1")).toBe(true);
+});
+
 test("hero heading is fully opaque from the first paint (LCP)", async ({ page }) => {
   await page.goto("/en", { waitUntil: "commit" });
   const h1 = page.getByRole("heading", { level: 1 });

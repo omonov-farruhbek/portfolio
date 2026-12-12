@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { profile } from "@/content";
-import { localize } from "@/lib/content";
+import { cvFileName, localize } from "@/lib/content";
 import { HeroGlow } from "./HeroGlow";
 
 /** CSS-only entrance (no JS needed, so the LCP heading is never held back by hydration). */
@@ -50,7 +50,7 @@ export async function Hero() {
         </p>
 
         <div {...enter(240)} className="hero-in mt-8 flex flex-wrap gap-3">
-          <Button href={profile.cv[locale]} download>
+          <Button href={profile.cv[locale]} download={cvFileName(profile.name)}>
             <Download className="size-4" aria-hidden />
             {t("cv")}
           </Button>

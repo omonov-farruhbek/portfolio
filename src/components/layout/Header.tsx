@@ -57,7 +57,7 @@ export function Header({ name, hasExperience }: HeaderProps) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
         <Link
           href="/"
-          className="shrink-0 font-mono text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text-grad-from)]"
+          className="min-w-0 truncate font-mono text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text-grad-from)]"
         >
           <span className="text-gradient">&lt;{logo} /&gt;</span>
         </Link>
@@ -70,7 +70,7 @@ export function Header({ name, hasExperience }: HeaderProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <LocaleSwitcher />
           <ThemeToggle />
           <button

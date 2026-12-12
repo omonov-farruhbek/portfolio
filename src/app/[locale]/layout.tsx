@@ -65,10 +65,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     <html lang={locale} className={`${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Lets CSS hide scroll-reveal content only when JavaScript can reveal it again. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
       <body className="flex min-h-dvh flex-col bg-bg font-sans text-fg antialiased">
         <a
           href="#main"

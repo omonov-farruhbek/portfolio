@@ -72,15 +72,18 @@ body {
     animation-delay: var(--delay, 0ms);
   }
 
-  /* Scroll reveal: only hidden once the inline head script has added `js` to <html>. */
-  .js [data-reveal] {
+}
+
+/* Scroll reveal: on screen only (print shows everything), and only once RevealObserver is running. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
     transition:
       opacity 0.6s ease-out,
       transform 0.6s ease-out;
     transition-delay: var(--reveal-delay, 0ms);
   }
 
-  .js [data-reveal]:not(.is-visible) {
+  .reveal-ready [data-reveal]:not(.is-visible) {
     opacity: 0;
     transform: translateY(16px);
   }

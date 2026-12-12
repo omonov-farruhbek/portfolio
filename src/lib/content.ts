@@ -24,3 +24,8 @@ export function splitProjects(list: Project[]): { featured: Project[]; rest: Pro
     rest: list.filter((p) => !p.featured),
   };
 }
+
+/** File name the CV is saved under, so it is easy to find among other candidates' CVs. */
+export function cvFileName(name: string): string {
+  return `${name} CV.pdf`;
+}

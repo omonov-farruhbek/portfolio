@@ -45,7 +45,7 @@ Everything personal lives in typed files under [`src/content/`](src/content). Te
 ## Deploying (Vercel)
 
 1. Push the repository to GitHub and import it at [vercel.com/new](https://vercel.com/new). The defaults work.
-2. Set the environment variable `NEXT_PUBLIC_SITE_URL` to the final address (e.g. `https://yourname.dev`). Canonical links, social preview images and the sitemap use it.
+2. If you use your own domain, set the environment variable `NEXT_PUBLIC_SITE_URL` to it (e.g. `https://yourname.dev`). Without it the Vercel production address (`*.vercel.app`) is used. Canonical links, social preview images and the sitemap are built from this address.
 3. Deploy. Each language gets its own share preview image at `/{locale}/opengraph-image`.
 
 CI (GitHub Actions) runs lint, typecheck, unit and end-to-end tests on every push and pull request.
