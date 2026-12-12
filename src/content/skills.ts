@@ -1,20 +1,30 @@
 import type { SkillGroup } from "./types";
 
-// PLACEHOLDER — replace with your real skills.
+// The section is a three-column grid: keep the number of groups a multiple of three.
 export const skills: SkillGroup[] = [
   {
     id: "core",
     title: { uz: "Asosiy", ru: "Основное", en: "Core" },
-    items: ["JavaScript", "TypeScript", "React", "Next.js", "HTML"],
+    items: ["HTML", "CSS", "Tailwind CSS", "JavaScript", "TypeScript", "React", "Next.js"],
   },
   {
-    id: "styling",
-    title: { uz: "Stil", ru: "Стили", en: "Styling" },
-    items: ["CSS", "Tailwind CSS", "Sass", "Motion"],
+    id: "libraries",
+    title: { uz: "Kutubxonalar", ru: "Библиотеки", en: "Libraries" },
+    items: [
+      "Zustand",
+      "TanStack Query",
+      "TanStack Router",
+      "TanStack Table",
+      "Shadcn UI",
+      "Redux Toolkit",
+      "Material UI",
+      "Chakra UI",
+      "Ant Design",
+    ],
   },
   {
     id: "tooling",
-    title: { uz: "Vositalar", ru: "Инструменты", en: "Tooling" },
-    items: ["Git", "Vite", "Vitest", "Playwright", "Figma"],
+    title: { uz: "Vositalar va yondashuvlar", ru: "Инструменты и подходы", en: "Tools & practices" },
+    items: ["Git", "WebSocket", "Feature-Sliced Design", "SEO", "Click · Payme · Uzum"],
   },
 ];

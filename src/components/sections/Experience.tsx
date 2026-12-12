@@ -29,7 +29,7 @@ export async function Experience() {
           {experience.map((item, index) => {
             const current = item.end === null;
             return (
-              <li key={`${item.company}-${item.start}`} className="relative pl-9 sm:pl-12">
+              <li key={`${item.company.en}-${item.start}`} className="relative pl-9 sm:pl-12">
                 <span aria-hidden className="absolute top-7 left-0 flex size-[15px]">
                   {current && (
                     <span className="absolute inline-flex size-full rounded-full bg-[var(--text-grad-from)] opacity-50 motion-safe:animate-ping" />
@@ -43,7 +43,7 @@ export async function Experience() {
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                       <h3 className="text-lg font-semibold tracking-tight">
-                        {localize(item.role, locale)} <span className="text-muted">· {item.company}</span>
+                        {localize(item.role, locale)} <span className="text-muted">· {localize(item.company, locale)}</span>
                       </h3>
                       <p
                         className={`rounded-full border px-2.5 py-0.5 font-mono text-xs ${

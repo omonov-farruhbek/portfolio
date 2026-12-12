@@ -26,7 +26,8 @@ export interface Project {
 }
 
 export interface ExperienceItem {
-  company: string;
+  /** Localized, because some names (e.g. universities) are translated; repeat the same name for brands. */
+  company: Localized;
   role: Localized;
   /** `YYYY-MM` */
   start: string;
