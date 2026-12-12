@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme (opt-in via the toggle). */
+:root,
+.light {
+  --bg: #fafafc;
+  --surface: #ffffff;
+  --border: #e4e4ec;
+  --fg: #0f0f17;
+  --muted: #5b5b6b;
+  --grid-line: rgba(15, 15, 23, 0.05);
+  --glow: rgba(124, 92, 255, 0.18);
+  --text-grad-from: #6c47ff;
+  --text-grad-to: #1f6fd6;
+  --success: #138a3e;
+  color-scheme: light;
+}
+
+/* Dark theme (default). */
+.dark {
+  --bg: #09090d;
+  --surface: #15151d;
+  --border: #262632;
+  --fg: #e9e9f1;
+  --muted: #9a9aab;
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --glow: rgba(124, 92, 255, 0.45);
+  --text-grad-from: #8b6cff;
+  --text-grad-to: #4ad6ff;
+  --success: #34c759;
+  color-scheme: dark;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary button fill: dark enough for white text (≥ 4.5:1) in both themes. */
+  --btn-from: #6c47ff;
+  --btn-to: #1f6fd6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-success: var(--success);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.text-gradient {
+  background-image: linear-gradient(90deg, var(--text-grad-from), var(--text-grad-to));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.btn-gradient {
+  background-image: linear-gradient(90deg, var(--btn-from), var(--btn-to));
+  color: #ffffff;
 }
