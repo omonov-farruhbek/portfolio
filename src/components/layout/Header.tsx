@@ -2,9 +2,9 @@
 
 import { Menu, X } from "lucide-react";
 import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Link } from "@/i18n/navigation";
+import { getPathname, Link, usePathname } from "@/i18n/navigation";
 import { buildNavItems, type SectionId } from "@/lib/nav";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileMenu } from "./MobileMenu";
@@ -61,9 +61,12 @@ interface HeaderProps {
 
 export function Header({ name, hasExperience }: HeaderProps) {
   const t = useTranslations("nav");
+  const locale = useLocale();
+  const onHome = usePathname() === "/";
   const scrolled = useScrolled();
   const [open, setOpen] = useState(false);
-  const items = buildNavItems({ hasExperience });
+  // Off the home page (e.g. on a 404) the sections aren't here, so the links lead back to them.
+  const items = buildNavItems({ hasExperience, homeHref: onHome ? "" : getPathname({ href: "/", locale }) });
   const active = useActiveSection(items.map((item) => item.id));
   const logo = name.split(" ")[0].toLowerCase();
   const { scrollYProgress } = useScroll();

@@ -11,15 +11,20 @@ import { experience, profile } from "@/content";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
+// `subsets` only picks which files are preloaded: every subset stays in the CSS and loads by
+// unicode-range when a page needs it. One layout serves all locales, so keep this list small:
+// - latin covers English and Uzbek, oʻ/gʻ (U+02BB) included; no page needs latin-ext.
+// - Inter's cyrillic is preloaded for the /ru hero heading; the mono font's Cyrillic only
+//   appears in small labels below the fold, so it loads on demand.
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin", "cyrillic"],
   display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin"],
   display: "swap",
 });
 

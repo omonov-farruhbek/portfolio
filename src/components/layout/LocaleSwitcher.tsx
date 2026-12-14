@@ -21,8 +21,9 @@ export function LocaleSwitcher() {
         const current = target === locale;
         return (
           <Fragment key={target}>
+            {/* Dropped on phones: the ~22px they take is what lets the logo show in full at 360px. */}
             {index > 0 && (
-              <span aria-hidden className="text-border">
+              <span aria-hidden className="hidden text-border sm:inline">
                 ·
               </span>
             )}

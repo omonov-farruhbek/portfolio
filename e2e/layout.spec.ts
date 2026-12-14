@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { profile } from "@/content";
 
 const locales = ["uz", "ru", "en"] as const;
+const firstName = profile.name.split(" ")[0].toLowerCase();
 
 test("switching locale keeps the section hash", async ({ page }) => {
   await page.goto("/uz#projects");
@@ -79,6 +80,17 @@ test.describe("small screens", () => {
     });
   }
 
+  // 360px is the most common Android width; 390px is a current iPhone.
+  for (const width of [360, 390]) {
+    test(`logo is shown in full at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/uz");
+      const logo = page.getByRole("banner").getByRole("link", { name: `<${firstName} />` });
+      const clipped = await logo.evaluate((el) => el.scrollWidth > el.clientWidth);
+      expect(clipped).toBe(false);
+    });
+  }
+
   test("a long first name in the logo keeps the header within 320px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto("/ru");
@@ -89,6 +101,14 @@ test.describe("small screens", () => {
     const menu = await page.getByRole("button", { name: "Меню" }).boundingBox();
     expect(menu!.x + menu!.width).toBeLessThanOrEqual(320);
   });
+});
+
+test("section links on a 404 page lead back to the home page", async ({ page, isMobile }) => {
+  await page.goto("/uz/yoq-sahifa");
+  if (isMobile) await page.getByRole("button", { name: "Menyu" }).click();
+  await page.getByRole("banner").getByRole("link", { name: "Loyihalar", exact: true }).click();
+  await expect(page).toHaveURL(/\/uz#projects$/);
+  await expect(page.locator("#projects")).toBeInViewport();
 });
 
 test("footer shows the owner's name and rights line", async ({ page }) => {

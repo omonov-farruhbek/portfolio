@@ -7,6 +7,11 @@ test("all sections when there is experience", () => {
   expect(items.map((i) => i.href)).toEqual(["#projects", "#experience", "#skills", "#contact"]);
 });
 
+test("off the home page, section links lead back to it", () => {
+  const items = buildNavItems({ hasExperience: true, homeHref: "/uz" });
+  expect(items.map((i) => i.href)).toEqual(["/uz#projects", "/uz#experience", "/uz#skills", "/uz#contact"]);
+});
+
 test("experience is left out when empty", () => {
   expect(buildNavItems({ hasExperience: false }).map((i) => i.id)).toEqual(["projects", "skills", "contact"]);
 });
