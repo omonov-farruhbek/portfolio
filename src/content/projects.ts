@@ -10,7 +10,7 @@ export const projects: Project[] = [
       ru: "Платформа дистанционного обучения университета, которую я с нуля разработал как единственный frontend-разработчик; ею пользуются более 1 000 студентов и преподавателей. Видеоуроки и курсы, онлайн-тесты и экзамены, сдача заданий, журнал оценок и админ-панель.",
       en: "The university’s distance learning platform, built from scratch as the sole frontend developer and used by 1,000+ students and teachers. Video lessons and courses, online tests and exams, assignment submission, a grade journal and an admin panel.",
     },
-    image: "/projects/tsue-distance-learning.svg",
+    image: "/projects/tsue-distance-learning.jpg",
     stack: ["React", "TypeScript", "Zustand", "TanStack Query", "Shadcn UI"],
     featured: true,
   },
