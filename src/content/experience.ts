@@ -17,17 +17,17 @@ export const experience: ExperienceItem[] = [
     end: null,
     achievements: {
       uz: [
-        "Universitetning masofaviy taʼlim platformasi frontendini backend jamoasi bilan ishlagan yagona frontend dasturchi sifatida noldan qurdim; undan 1 000 dan ortiq talaba va oʻqituvchi foydalanadi.",
+        "Universitetning masofaviy taʼlim platformasi frontendini backend jamoasi bilan ishlagan yagona frontend dasturchi sifatida noldan qurdim; undan 15 000 talaba va oʻqituvchi foydalanadi.",
         "Video darslar va kurslar, onlayn test va imtihonlar, topshiriq yuborish, baholash jurnali va admin panelni yaratdim (React, TypeScript, Zustand, TanStack Query, Shadcn UI).",
         "Universitetning asosiy sayti hamda fakultet va kafedra saytlari uchun yangi saytlar yarataman, mavjudlarini qoʻllab-quvvatlayman va qayta dizayn qilaman.",
       ],
       ru: [
-        "С нуля разработал фронтенд платформы дистанционного обучения университета как единственный frontend-разработчик в связке с backend-командой; ею пользуются более 1 000 студентов и преподавателей.",
+        "С нуля разработал фронтенд платформы дистанционного обучения университета как единственный frontend-разработчик в связке с backend-командой; ею пользуются 15 000 студентов и преподавателей.",
         "Сделал видеоуроки и курсы, онлайн-тесты и экзамены, сдачу заданий, журнал оценок и админ-панель (React, TypeScript, Zustand, TanStack Query, Shadcn UI).",
         "Создаю новые сайты, поддерживаю и редизайню существующие: главный сайт университета, сайты факультетов и кафедр.",
       ],
       en: [
-        "Built the frontend of the university’s distance learning platform from scratch as the sole frontend developer working with the backend team; 1,000+ students and teachers use it.",
+        "Built the frontend of the university’s distance learning platform from scratch as the sole frontend developer working with the backend team; 15,000 students and teachers use it.",
         "Built video lessons and courses, online tests and exams, assignment submission, the grade journal and the admin panel (React, TypeScript, Zustand, TanStack Query, Shadcn UI).",
         "Build new websites and maintain and redesign existing ones: the university’s main site and its faculty and department sites.",
       ],

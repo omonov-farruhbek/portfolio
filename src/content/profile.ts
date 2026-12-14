@@ -28,13 +28,13 @@ export const profile: Profile = {
     },
     {
       key: "builtLmsFor",
-      value: { uz: `1${NBSP}000+`, ru: `1${NBSP}000+`, en: "1,000+" },
+      value: { uz: `15${NBSP}000`, ru: `15${NBSP}000`, en: "15,000" },
       label: {
         uz: "foydalanuvchili platforma: uni yagona frontend dasturchi sifatida qurdim",
         ru: "пользователей у платформы, которую я построил как единственный frontend-разработчик",
         en: "users on a platform I built as its sole frontend developer",
       },
-      code: { uz: `1${NBSP}000+ foydalanuvchi`, ru: `1${NBSP}000+ пользователей`, en: "1,000+ users" },
+      code: { uz: `15${NBSP}000 foydalanuvchi`, ru: `15${NBSP}000 пользователей`, en: "15,000 users" },
     },
     {
       key: "payments",

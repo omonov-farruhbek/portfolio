@@ -6,9 +6,9 @@ export const projects: Project[] = [
     slug: "tsue-distance-learning",
     title: "TSUE Distance Learning",
     description: {
-      uz: "Universitetning masofaviy taʼlim platformasi: uni yagona frontend dasturchi sifatida noldan qurdim, undan 1 000 dan ortiq talaba va oʻqituvchi foydalanadi. Video darslar va kurslar, onlayn test va imtihonlar, topshiriq yuborish, baholash jurnali va admin panel.",
-      ru: "Платформа дистанционного обучения университета, которую я с нуля разработал как единственный frontend-разработчик; ею пользуются более 1 000 студентов и преподавателей. Видеоуроки и курсы, онлайн-тесты и экзамены, сдача заданий, журнал оценок и админ-панель.",
-      en: "The university’s distance learning platform, built from scratch as the sole frontend developer and used by 1,000+ students and teachers. Video lessons and courses, online tests and exams, assignment submission, a grade journal and an admin panel.",
+      uz: "Universitetning masofaviy taʼlim platformasi: uni yagona frontend dasturchi sifatida noldan qurdim, undan 15 000 talaba va oʻqituvchi foydalanadi. Video darslar va kurslar, onlayn test va imtihonlar, topshiriq yuborish, baholash jurnali va admin panel.",
+      ru: "Платформа дистанционного обучения университета, которую я с нуля разработал как единственный frontend-разработчик; ею пользуются 15 000 студентов и преподавателей. Видеоуроки и курсы, онлайн-тесты и экзамены, сдача заданий, журнал оценок и админ-панель.",
+      en: "The university’s distance learning platform, built from scratch as the sole frontend developer and used by 15,000 students and teachers. Video lessons and courses, online tests and exams, assignment submission, a grade journal and an admin panel.",
     },
     image: "/projects/tsue-distance-learning.jpg",
     stack: ["React", "TypeScript", "Zustand", "TanStack Query", "Shadcn UI"],
