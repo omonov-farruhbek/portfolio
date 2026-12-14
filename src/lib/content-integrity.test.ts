@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { contacts, experience, profile, projects } from "@/content";
 import { routing } from "@/i18n/routing";
+import { cv } from "../../scripts/cv/content";
 
 const publicFile = (href: string) => existsSync(join(process.cwd(), "public", href));
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -25,6 +26,16 @@ describe("content integrity", () => {
 
   test("a CV file exists for every locale", () => {
     for (const locale of routing.locales) expect(publicFile(profile.cv[locale]), profile.cv[locale]).toBe(true);
+  });
+
+  test("each locale has its own CV file", () => {
+    const files = routing.locales.map((locale) => profile.cv[locale]);
+    expect(new Set(files).size).toBe(files.length);
+  });
+
+  test("every CV project is a project on the site", () => {
+    const slugs = projects.map((p) => p.slug);
+    for (const entry of cv.projects) expect(slugs, entry.slug).toContain(entry.slug);
   });
 
   test("project links are https", () => {

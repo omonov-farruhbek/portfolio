@@ -33,7 +33,7 @@ export async function Hero() {
       />
       <HeroGlow />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 pt-20 pb-24 sm:px-8 sm:pt-28 sm:pb-32 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_23rem] lg:py-20">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 pt-20 pb-24 sm:px-8 sm:pt-28 sm:pb-32 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_25rem] lg:py-20">
         <div>
           {profile.openToWork && (
             <p
@@ -61,7 +61,20 @@ export async function Hero() {
             {localize(profile.intro, locale)}
           </p>
 
-          <div {...enter(240)} className="hero-in mt-8 flex flex-wrap gap-3">
+          <dl
+            {...enter(240)}
+            className="hero-in mt-8 grid max-w-xl gap-x-6 gap-y-5 border-t border-border pt-6 sm:grid-cols-[0.8fr_1fr_1.3fr]"
+          >
+            {profile.highlights.map((highlight) => (
+              // The figure reads first on screen; the label stays the term for assistive tech.
+              <div key={highlight.key} className="flex flex-col-reverse justify-end gap-1">
+                <dt className="text-sm leading-snug text-muted">{localize(highlight.label, locale)}</dt>
+                <dd className="text-lg font-semibold tracking-tight whitespace-nowrap text-fg">{localize(highlight.value, locale)}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div {...enter(320)} className="hero-in mt-8 flex flex-wrap gap-3">
             <Button href={profile.cv[locale]} download={cvFileName(profile.name)}>
               <Download className="size-4" aria-hidden />
               {t("cv")}
@@ -75,7 +88,7 @@ export async function Hero() {
             </Button>
           </div>
 
-          <ul {...enter(320)} className="hero-in mt-10 flex flex-wrap gap-2">
+          <ul {...enter(400)} className="hero-in mt-8 flex flex-wrap gap-2">
             {profile.stack.map((tech) => (
               <li key={tech}>
                 <Chip>{tech}</Chip>
@@ -84,8 +97,8 @@ export async function Hero() {
           </ul>
         </div>
 
-        <div {...enter(420)} className="hero-in hidden lg:block">
-          <HeroCode />
+        <div {...enter(480)} className="hero-in hidden lg:block">
+          <HeroCode locale={locale} />
         </div>
       </div>
 

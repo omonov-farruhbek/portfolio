@@ -11,6 +11,19 @@ export interface Profile {
   cv: Record<Locale, string>;
   /** Main technologies shown as chips in the hero. */
   stack: string[];
+  /** The strongest facts, shown under the hero intro and in its `developer.ts` card. */
+  highlights: Highlight[];
+}
+
+export interface Highlight {
+  /** Property name in the hero's decorative `developer.ts` card. */
+  key: string;
+  /** The figure itself, e.g. "2.5 years". */
+  value: Localized;
+  /** What the figure means, shown under it. */
+  label: Localized;
+  /** The value as written in the `developer.ts` card; short enough for one line. */
+  code: Localized;
 }
 
 export interface Project {

@@ -1,6 +1,8 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { Tilt } from "@/components/ui/Tilt";
 import { profile } from "@/content";
+import type { Locale } from "@/i18n/routing";
+import { localize } from "@/lib/content";
 
 const Key = ({ children }: { children: ReactNode }) => <span className="text-[var(--code-key)]">{children}</span>;
 const Prop = ({ children }: { children: ReactNode }) => <span className="text-[var(--code-prop)]">{children}</span>;
@@ -8,22 +10,20 @@ const Str = ({ children }: { children: ReactNode }) => <span className="text-[va
 const Bool = ({ children }: { children: ReactNode }) => <span className="text-[var(--code-bool)]">{children}</span>;
 
 /**
- * Decorative editor window restating the profile as code. Hidden from screen readers:
+ * Decorative editor window restating the hero's highlights as code. Hidden from screen readers:
  * the hero text already says all of it. Data comes from `profile`, so it never goes stale.
  */
-export function HeroCode() {
+export function HeroCode({ locale }: { locale: Locale }) {
   const lines: ReactNode[] = [
     <>
       <Key>const</Key> developer = {"{"}
     </>,
-    <>
-      {"  "}
-      <Prop>name</Prop>: <Str>{profile.name}</Str>,
-    </>,
-    <>
-      {"  "}
-      <Prop>email</Prop>: <Str>{profile.email}</Str>,
-    </>,
+    ...profile.highlights.map((highlight) => (
+      <Fragment key={highlight.key}>
+        {"  "}
+        <Prop>{highlight.key}</Prop>: <Str>{localize(highlight.code, locale)}</Str>,
+      </Fragment>
+    )),
     <>
       {"  "}
       <Prop>stack</Prop>: [
@@ -67,7 +67,7 @@ export function HeroCode() {
                   style={{ "--line": index } as CSSProperties}
                 >
                   <span className="text-right text-muted select-none">{index + 1}</span>
-                  <span className="break-all whitespace-pre-wrap text-fg">{line}</span>
+                  <span className="break-words whitespace-pre-wrap text-fg">{line}</span>
                 </div>
               ))}
             </div>

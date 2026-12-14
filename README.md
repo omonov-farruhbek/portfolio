@@ -23,6 +23,7 @@ npm run dev          # http://localhost:3000
 | `npm run typecheck` | Generates Next route types, then `tsc --noEmit` |
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | Builds the app and runs Playwright (run `npx playwright install chromium` once) |
+| `npm run cv` | Rebuilds `public/cv/cv-{uz,ru,en}.pdf` from the content (needs Playwright's Chromium) |
 
 ## Editing the content
 
@@ -30,13 +31,14 @@ Everything personal lives in typed files under [`src/content/`](src/content). Te
 
 | File | Contents |
 | --- | --- |
-| `src/content/profile.ts` | Name, intro, email, CV paths, hero stack, contact links |
+| `src/content/profile.ts` | Name, intro, email, CV paths, hero stack and highlights, contact links |
 | `src/content/projects.ts` | Projects (mark one or two as `featured`) |
 | `src/content/experience.ts` | Jobs, newest first. An empty array hides the section and its menu link |
 | `src/content/skills.ts` | Skill groups |
+| `scripts/cv/content.ts` | What only the CV says: summary, project dates, education, skills, languages |
 | `messages/{uz,ru,en}.json` | Interface text (buttons, headings). A unit test checks that all three files have the same keys |
 
-- **CV:** replace `public/cv/cv-uz.pdf`, `cv-ru.pdf`, `cv-en.pdf`. With a single CV, point all three entries of `profile.cv` at the same file.
+- **CV:** `npm run cv` renders one PDF per language into `public/cv/`. Experience bullets and project descriptions come from `src/content`, so the CV and the site say the same thing; run it again after changing either.
 - **Project images:** put them in `public/projects/` (16:10 works best, e.g. 1600×1000) and update `image` in `projects.ts`.
 - **Uzbek apostrophes:** use `ʻ` (U+02BB) in oʻ / gʻ and `’` for the tutuq belgisi. A unit test rejects ASCII `'` in `messages/uz.json`.
 
@@ -58,5 +60,5 @@ CI (GitHub Actions) runs lint, typecheck, unit and end-to-end tests on every pus
 2. **Loyihalar:** `src/content/projects.ts` faylida har bir loyiha uchun nom, tavsif (uch tilda), texnologiyalar va linklarni kiriting. Rasmlarni `public/projects/` papkasiga qoʻying. Eng yaxshi 1–2 loyihaga `featured: true` belgisini qoʻying.
 3. **Tajriba:** `src/content/experience.ts`. Ish tajribasi boʻlmasa, massivni boʻsh qoldiring (`[]`) va boʻlim avtomatik yashiriladi.
 4. **Koʻnikmalar:** `src/content/skills.ts`.
-5. **CV:** `public/cv/` papkasidagi `cv-uz.pdf`, `cv-ru.pdf`, `cv-en.pdf` fayllarini oʻzingizning CV fayllaringiz bilan almashtiring.
+5. **CV:** `npm run cv` har bir til uchun alohida PDF yasaydi (`public/cv/cv-uz.pdf`, `cv-ru.pdf`, `cv-en.pdf`). Tajriba va loyihalar matni `src/content`dan olinadi, qolgani `scripts/cv/content.ts`da. Kontentni oʻzgartirgandan keyin buyruqni qayta ishga tushiring.
 6. Oʻzgarishlardan keyin `npm test` ni ishga tushiring: u xatolarni (yetishmayotgan tarjima, topilmagan rasm va hokazo) koʻrsatadi.

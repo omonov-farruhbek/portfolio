@@ -55,6 +55,15 @@ test("hero heading is fully opaque from the first paint (LCP)", async ({ page })
   expect(opacity).toBe("1");
 });
 
+test("hero leads with the highlights, not the email (uz)", async ({ page }) => {
+  await page.goto("/uz");
+  const hero = page.locator("section").first();
+  for (const highlight of profile.highlights) {
+    await expect(hero.getByText(highlight.value.uz, { exact: true })).toBeVisible();
+  }
+  await expect(hero.getByText(profile.email)).toHaveCount(0);
+});
+
 test("open-to-work badge is shown", async ({ page }) => {
   await page.goto("/en");
   await expect(page.getByText("Open to new opportunities", { exact: true })).toBeVisible();
