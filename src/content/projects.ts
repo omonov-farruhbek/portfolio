@@ -44,9 +44,9 @@ export const projects: Project[] = [
     slug: "uzpin",
     title: "Uzpin",
     description: {
-      uz: "Oʻyinlar uchun donat doʻkoni: PUBG Mobile, Mobile Legends, Steam, Roblox va Telegram Stars. Butun saytni yolgʻiz oʻzim yaratdim: oʻyinlar katalogi va qidiruv, Uzcard va Humo toʻlovlari, hamyon va buyurtmalar tarixi, sovgʻali baraban, blog hamda uch tilli interfeys.",
-      ru: "Магазин игрового доната: PUBG Mobile, Mobile Legends, Steam, Roblox и Telegram Stars. Весь сайт сделал самостоятельно: каталог игр с поиском, оплата через Uzcard и Humo, кошелёк и история заказов, колесо призов, блог и интерфейс на трёх языках.",
-      en: "A game top-up store for PUBG Mobile, Mobile Legends, Steam, Roblox and Telegram Stars. I built the whole site on my own: a searchable game catalog, Uzcard and Humo payments, a wallet and order history, a daily prize wheel, a blog and an interface in three languages.",
+      uz: "Oʻyinlar uchun donat doʻkoni: PUBG Mobile, Mobile Legends, Steam, Roblox va Telegram Stars, 7 000 dan ortiq foydalanuvchi. Butun saytni yolgʻiz oʻzim yaratdim: oʻyinlar katalogi va qidiruv, Uzcard va Humo toʻlovlari, hamyon va buyurtmalar tarixi, sovgʻali baraban, blog hamda uch tilli interfeys.",
+      ru: "Магазин игрового доната: PUBG Mobile, Mobile Legends, Steam, Roblox и Telegram Stars, более 7 000 пользователей. Весь сайт сделал самостоятельно: каталог игр с поиском, оплата через Uzcard и Humo, кошелёк и история заказов, колесо призов, блог и интерфейс на трёх языках.",
+      en: "A game top-up store for PUBG Mobile, Mobile Legends, Steam, Roblox and Telegram Stars, with over 7,000 users. I built the whole site on my own: a searchable game catalog, Uzcard and Humo payments, a wallet and order history, a daily prize wheel, a blog and an interface in three languages.",
     },
     image: "/projects/uzpin.jpg",
     stack: ["React", "TanStack Router", "TanStack Query", "Zustand", "Tailwind CSS"],
