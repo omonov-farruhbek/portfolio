@@ -54,6 +54,19 @@ export const projects: Project[] = [
     featured: false,
   },
   {
+    slug: "uzpinhub",
+    title: "UzpinHUB",
+    description: {
+      uz: "Oʻyin valyutalari, Steam, Telegram Stars va gift kartalarni ulgurji narxda sotadigan B2B reseller platformasi, 5 000 dan ortiq foydalanuvchi. Reseller paneli va katalog, USDT balansi (Binance Pay, TRC20, BEP20, TON), buyurtma va tranzaksiyalar tarixi, REST API hujjatlari hamda uch tilli interfeys.",
+      ru: "B2B-платформа для реселлеров: игровая валюта, Steam, Telegram Stars и подарочные карты по оптовым ценам, более 5 000 пользователей. Панель реселлера и каталог, баланс в USDT (Binance Pay, TRC20, BEP20, TON), история заказов и транзакций, документация REST API и интерфейс на трёх языках.",
+      en: "A B2B reseller platform for game currencies, Steam, Telegram Stars and gift cards at wholesale prices, with over 5,000 users. It has a reseller panel and catalog, a USDT balance (Binance Pay, TRC20, BEP20, TON), order and transaction history, REST API docs and an interface in three languages.",
+    },
+    image: "/projects/uzpinhub.jpg",
+    stack: ["React", "TanStack Router", "TanStack Query", "i18next", "Tailwind CSS"],
+    liveUrl: "https://www.uzpinhub.uz",
+    featured: false,
+  },
+  {
     slug: "funway",
     title: "Funway",
     description: {
