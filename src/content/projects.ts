@@ -62,6 +62,7 @@ export const projects: Project[] = [
     },
     image: "/projects/millioooner-club.svg",
     stack: ["Next.js", "TypeScript", "SEO"],
+    liveUrl: "https://millionerclub.uz/en",
     featured: false,
   },
   {
