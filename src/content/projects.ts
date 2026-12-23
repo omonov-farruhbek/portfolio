@@ -28,6 +28,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "mehrli-maktab",
+    title: "Mehrli maktab",
+    description: {
+      uz: "Shifoxonada uzoq davolanayotgan bolalarni oʻqitadigan davlat maktabining rasmiy sayti. Butun saytni yolgʻiz oʻzim yaratdim: uch tilli interfeys, yangiliklar, filiallar sahifasi, murojaat formasi va animatsiyali bosh sahifa.",
+      ru: "Официальный сайт государственной школы для детей, которые проходят длительное лечение в больнице. Весь сайт сделал самостоятельно: интерфейс на трёх языках, новости, страница филиалов, форма обращения и анимированная главная.",
+      en: "The official website of a state school that teaches children in long-term hospital care. I built the whole site on my own: an interface in three languages, news, a branches page, a contact form and an animated home page.",
+    },
+    image: "/projects/mehrli-maktab.jpg",
+    stack: ["Next.js", "Tailwind CSS", "GSAP"],
+    liveUrl: "https://mehrlimaktab.uz",
+    featured: false,
+  },
+  {
     slug: "funway",
     title: "Funway",
     description: {
